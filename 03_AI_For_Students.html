@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Dev Club — How AI Can Help Students</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    background:#080610;
+    min-height:100vh;display:flex;justify-content:center;
+    padding:30px;font-family:'Space Grotesk',sans-serif;color:#e2e8f0;
+}
+
+.infographic{
+    width:820px;background:#0c0a16;
+    border-radius:28px;overflow:hidden;position:relative;
+    border:1px solid rgba(168,85,247,0.1);
+    box-shadow:0 0 0 1px rgba(168,85,247,0.04),0 30px 80px rgba(0,0,0,0.6),0 0 100px rgba(168,85,247,0.03);
+}
+
+/* Ambient */
+.ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.3;animation:drift 20s ease-in-out infinite alternate}
+.orb-1{width:450px;height:450px;background:radial-gradient(circle,#a855f7,transparent 70%);top:-150px;right:-100px}
+.orb-2{width:400px;height:400px;background:radial-gradient(circle,#ec4899,transparent 70%);bottom:-100px;left:-80px;animation-delay:-7s!important}
+.orb-3{width:350px;height:350px;background:radial-gradient(circle,#f59e0b,transparent 70%);top:45%;left:20%;animation-delay:-13s!important}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(35px,-25px) scale(1.12)}100%{transform:translate(-15px,20px) scale(0.9)}}
+
+.grid-tex{position:absolute;inset:0;
+    background-image:linear-gradient(rgba(168,85,247,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,0.02) 1px,transparent 1px);
+    background-size:48px 48px;z-index:1;mask-image:radial-gradient(ellipse 60% 50% at 50% 35%,black,transparent)}
+.noise{position:absolute;inset:0;opacity:0.015;z-index:2;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.z{position:relative;z-index:5}
+
+/* ── HEADER ── */
+.header{padding:55px 55px 45px;position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;bottom:0;left:55px;right:55px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(168,85,247,0.2),rgba(236,72,153,0.2),transparent)}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-icon{width:48px;height:48px;background:linear-gradient(135deg,#a855f7,#ec4899);
+    border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;
+    box-shadow:0 8px 25px rgba(168,85,247,0.2)}
+.brand-text{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#d8b4fe;letter-spacing:3px;text-transform:uppercase}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;color:#f472b6;letter-spacing:2px;text-transform:uppercase;
+    background:rgba(236,72,153,0.08);border:1px solid rgba(236,72,153,0.12);border-radius:6px;padding:6px 14px}
+.header h1{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-0.5px;
+    background:linear-gradient(135deg,#fff 0%,#e9d5ff 40%,#d8b4fe 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.header .subtitle{font-size:16px;color:#94a3b8;max-width:560px;line-height:1.5}
+.header .subtitle em{font-style:normal;color:#d8b4fe;font-weight:600}
+
+/* ── CONTENT ── */
+.content{padding:40px 55px 50px}
+.section-label{display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+    color:#a855f7;margin-bottom:16px}
+.section-label .line{width:24px;height:1px;background:#a855f7}
+
+/* Category blocks */
+.category{
+    margin-bottom:24px;
+    background:rgba(255,255,255,0.015);
+    border:1px solid rgba(255,255,255,0.04);
+    border-radius:20px;
+    overflow:hidden;
+    transition:all 0.3s;
+}
+.category:hover{border-color:rgba(168,85,247,0.12);background:rgba(168,85,247,0.02)}
+.cat-header{
+    display:flex;align-items:center;gap:16px;
+    padding:22px 28px;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.cat-icon-wrap{
+    width:50px;height:50px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;
+}
+.cat-1 .cat-icon-wrap{background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(168,85,247,0.05));border:1px solid rgba(168,85,247,0.1)}
+.cat-2 .cat-icon-wrap{background:linear-gradient(135deg,rgba(236,72,153,0.15),rgba(236,72,153,0.05));border:1px solid rgba(236,72,153,0.1)}
+.cat-3 .cat-icon-wrap{background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(245,158,11,0.05));border:1px solid rgba(245,158,11,0.1)}
+.cat-4 .cat-icon-wrap{background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(16,185,129,0.05));border:1px solid rgba(16,185,129,0.1)}
+.cat-info h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:2px}
+.cat-info span{font-size:11px;color:#64748b}
+.cat-num{
+    margin-left:auto;
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+    color:rgba(255,255,255,0.08);letter-spacing:1px;
+}
+.cat-items{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cat-item{
+    padding:16px 28px;display:flex;align-items:flex-start;gap:12px;
+    border-bottom:1px solid rgba(255,255,255,0.02);
+    border-right:1px solid rgba(255,255,255,0.02);
+    transition:background 0.2s;
+}
+.cat-item:hover{background:rgba(255,255,255,0.015)}
+.cat-item:nth-child(even){border-right:none}
+.cat-item:nth-last-child(-n+2){border-bottom:none}
+.cat-dot{
+    width:7px;height:7px;border-radius:50%;margin-top:6px;flex-shrink:0;
+}
+.cat-1 .cat-dot{background:#a855f7;box-shadow:0 0 8px rgba(168,85,247,0.3)}
+.cat-2 .cat-dot{background:#ec4899;box-shadow:0 0 8px rgba(236,72,153,0.3)}
+.cat-3 .cat-dot{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,0.3)}
+.cat-4 .cat-dot{background:#10b981;box-shadow:0 0 8px rgba(16,185,129,0.3)}
+.cat-text strong{display:block;font-size:13px;font-weight:600;color:#e2e8f0;margin-bottom:2px}
+.cat-text span{font-size:11px;color:#64748b;line-height:1.4}
+
+/* Golden rule */
+.golden-rule{
+    margin:32px 0 0;
+    background:linear-gradient(135deg,rgba(168,85,247,0.06),rgba(236,72,153,0.04),rgba(245,158,11,0.03));
+    border:1px solid rgba(168,85,247,0.1);
+    border-radius:20px;
+    padding:36px 40px;text-align:center;
+    position:relative;overflow:hidden;
+}
+.golden-rule::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(168,85,247,0.03),transparent);
+    animation:ruleSweep 6s ease-in-out infinite}
+@keyframes ruleSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.golden-rule .rule-icon{font-size:40px;margin-bottom:12px}
+.golden-rule h3{
+    font-family:'Syne',sans-serif;font-size:22px;font-weight:800;
+    background:linear-gradient(135deg,#d8b4fe,#f9a8d4,#fcd34d);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:12px;letter-spacing:0.5px;
+}
+.golden-rule p{font-size:15px;color:#94a3b8;line-height:1.7;max-width:450px;margin:0 auto}
+.golden-rule p strong{color:#e2e8f0}
+
+/* ── CTA ── */
+.cta{
+    margin:40px 55px 50px;
+    background:linear-gradient(135deg,rgba(168,85,247,0.08),rgba(236,72,153,0.06));
+    border:1px solid rgba(168,85,247,0.12);
+    border-radius:18px;padding:30px 36px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    position:relative;z-index:5;overflow:hidden;
+}
+.cta::before{content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(168,85,247,0.04),transparent);
+    animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.cta-left{position:relative}
+.cta-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:1px}
+.cta-sub{font-size:13px;color:#94a3b8}
+.cta-right{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.cta-code{
+    font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;color:#d8b4fe;
+    background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.18);
+    border-radius:10px;padding:10px 20px;letter-spacing:2px}
+.cta-email{font-family:'JetBrains Mono',monospace;font-size:11px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="infographic">
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="grid-tex"></div>
+    <div class="noise"></div>
+
+    <div class="header z">
+        <div class="header-top">
+            <div class="brand">
+                <div class="brand-icon">🎓</div>
+                <div class="brand-text">Claude Dev Club</div>
+            </div>
+            <div class="badge">Infographic 03</div>
+        </div>
+        <h1>Have You Heard of Claude Dev Club?</h1>
+        <div class="subtitle">AI isn't just for tech companies — it's a <em>superpower for students</em>. Here's how it can help you work smarter.</div>
+    </div>
+
+    <div class="content z">
+
+        <div class="section-label"><span class="line"></span>4 Ways AI Helps Students</div>
+
+        <!-- Category 1: Studying -->
+        <div class="category cat-1">
+            <div class="cat-header">
+                <div class="cat-icon-wrap">📖</div>
+                <div class="cat-info"><h3>Studying</h3><span>Retain more, study less</span></div>
+                <div class="cat-num">01</div>
+            </div>
+            <div class="cat-items">
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Summarize notes</strong><span>Paste your notes, get a clean organized summary</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Generate flashcards</strong><span>Turn any material into study cards instantly</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Explain concepts</strong><span>Ask AI to break down hard topics simply</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Practice quizzes</strong><span>Generate tests from your own content</span></div></div>
+            </div>
+        </div>
+
+        <!-- Category 2: Writing -->
+        <div class="category cat-2">
+            <div class="cat-header">
+                <div class="cat-icon-wrap">✍️</div>
+                <div class="cat-info"><h3>Writing & Research</h3><span>Better drafts, faster research</span></div>
+                <div class="cat-num">02</div>
+            </div>
+            <div class="cat-items">
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Brainstorm ideas</strong><span>Get essay topics, outlines, thesis statements</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Improve drafts</strong><span>Feedback on grammar, structure, and clarity</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Research faster</strong><span>Summarize articles and extract key points</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Format citations</strong><span>MLA, APA, Chicago — formatted correctly</span></div></div>
+            </div>
+        </div>
+
+        <!-- Category 3: Projects -->
+        <div class="category cat-3">
+            <div class="cat-header">
+                <div class="cat-icon-wrap">🛠️</div>
+                <div class="cat-info"><h3>Projects & Homework</h3><span>Build better, think bigger</span></div>
+                <div class="cat-num">03</div>
+            </div>
+            <div class="cat-items">
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Build presentations</strong><span>Generate slide outlines and talking points</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Data analysis</strong><span>Organize and visualize data for any class</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Code projects</strong><span>Build apps and tools for CS assignments</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Creative work</strong><span>Generate ideas for art, music, and design</span></div></div>
+            </div>
+        </div>
+
+        <!-- Category 4: Productivity -->
+        <div class="category cat-4">
+            <div class="cat-header">
+                <div class="cat-icon-wrap">⚡</div>
+                <div class="cat-info"><h3>Productivity</h3><span>Automate the boring stuff</span></div>
+                <div class="cat-num">04</div>
+            </div>
+            <div class="cat-items">
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Plan your week</strong><span>Create schedules and prioritized to-do lists</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Email drafts</strong><span>Write to teachers, colleges, and employers</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>College apps</strong><span>Brainstorm and refine personal statements</span></div></div>
+                <div class="cat-item"><div class="cat-dot"></div><div class="cat-text"><strong>Automate tasks</strong><span>Scripts for repetitive digital busywork</span></div></div>
+            </div>
+        </div>
+
+        <!-- Golden Rule -->
+        <div class="golden-rule">
+            <div class="rule-icon">💡</div>
+            <h3>The Golden Rule</h3>
+            <p>AI is a tool — like a calculator.<br>
+            It makes you <strong>faster</strong>, not lazier.<br>
+            Use it to <strong>enhance</strong> your thinking, not <strong>replace</strong> it.</p>
+        </div>
+    </div>
+
+    <div class="cta z">
+        <div class="cta-left">
+            <div class="cta-title">JOIN CLAUDE DEV CLUB</div>
+            <div class="cta-sub">Learn to use AI the right way — hands-on, every meeting.</div>
+        </div>
+        <div class="cta-right">
+            <div class="cta-code">h2zwi46r</div>
+            <div class="cta-email">Google Classroom · zachary.h.grossman@gmail.com</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

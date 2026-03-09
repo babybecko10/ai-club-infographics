@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Dev Club — What is AI?</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    background:#06080f;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:30px;
+    font-family:'Space Grotesk',sans-serif;
+    color:#e2e8f0;
+}
+
+.infographic{
+    width:820px;
+    background:#0b0e18;
+    border-radius:28px;
+    overflow:hidden;
+    position:relative;
+    border:1px solid rgba(99,102,241,0.12);
+    box-shadow:
+        0 0 0 1px rgba(99,102,241,0.05),
+        0 25px 80px rgba(0,0,0,0.6),
+        0 0 120px rgba(99,102,241,0.04);
+}
+
+/* Ambient glow layers */
+.ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ambient .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.4;animation:drift 20s ease-in-out infinite alternate}
+.orb-1{width:500px;height:500px;background:radial-gradient(circle,#6366f1,transparent 70%);top:-200px;right:-150px}
+.orb-2{width:400px;height:400px;background:radial-gradient(circle,#8b5cf6,transparent 70%);bottom:-100px;left:-100px;animation-delay:-7s!important}
+.orb-3{width:300px;height:300px;background:radial-gradient(circle,#06b6d4,transparent 70%);top:40%;left:50%;animation-delay:-12s!important}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.15)}100%{transform:translate(-20px,20px) scale(0.9)}}
+
+/* Grid texture */
+.grid-tex{
+    position:absolute;inset:0;
+    background-image:
+        linear-gradient(rgba(99,102,241,0.03) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(99,102,241,0.03) 1px,transparent 1px);
+    background-size:48px 48px;
+    z-index:1;
+    mask-image:radial-gradient(ellipse 60% 50% at 50% 30%,black,transparent);
+}
+
+/* Noise overlay */
+.noise{position:absolute;inset:0;opacity:0.015;z-index:2;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.z{position:relative;z-index:5}
+
+/* ── HEADER ── */
+.header{
+    padding:55px 55px 45px;
+    position:relative;
+    overflow:hidden;
+}
+.header::after{
+    content:'';position:absolute;bottom:0;left:55px;right:55px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(99,102,241,0.25),rgba(139,92,246,0.25),transparent);
+}
+.header-top{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:28px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-icon{
+    width:48px;height:48px;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;
+    box-shadow:0 8px 25px rgba(99,102,241,0.25);
+}
+.brand-text{
+    font-family:'Syne',sans-serif;
+    font-size:15px;font-weight:700;
+    color:#a5b4fc;letter-spacing:3px;text-transform:uppercase;
+}
+.badge{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;font-weight:600;
+    color:#06b6d4;letter-spacing:2px;text-transform:uppercase;
+    background:rgba(6,182,212,0.08);
+    border:1px solid rgba(6,182,212,0.15);
+    border-radius:6px;padding:6px 14px;
+}
+.header h1{
+    font-family:'Syne',sans-serif;
+    font-size:40px;font-weight:800;
+    line-height:1.1;letter-spacing:-0.5px;
+    background:linear-gradient(135deg,#fff 0%,#c7d2fe 40%,#a5b4fc 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:12px;
+}
+.header .subtitle{
+    font-size:16px;font-weight:400;color:#94a3b8;
+    line-height:1.5;max-width:520px;letter-spacing:0.3px;
+}
+.header .subtitle em{font-style:normal;color:#a5b4fc;font-weight:600}
+
+/* ── CONTENT ── */
+.content{padding:40px 55px 50px}
+
+/* Section shared */
+.section{margin-bottom:38px}
+.section:last-child{margin-bottom:0}
+.section-label{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+    color:#6366f1;margin-bottom:16px;
+}
+.section-label .line{width:24px;height:1px;background:#6366f1}
+.section-heading{
+    font-family:'Syne',sans-serif;
+    font-size:26px;font-weight:700;color:#fff;
+    margin-bottom:20px;letter-spacing:-0.5px;
+}
+
+/* Definition card */
+.definition{
+    background:linear-gradient(135deg,rgba(99,102,241,0.08),rgba(139,92,246,0.05));
+    border:1px solid rgba(99,102,241,0.12);
+    border-radius:18px;
+    padding:32px 34px;
+    position:relative;
+    overflow:hidden;
+}
+.definition::before{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,#6366f1,#8b5cf6,#06b6d4);
+    border-radius:4px 0 0 4px;
+}
+.definition p{
+    font-size:17px;line-height:1.65;color:#cbd5e1;font-weight:400;
+}
+.definition p strong{color:#a5b4fc;font-weight:600}
+
+/* Type cards */
+.types-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.type-card{
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:18px;
+    padding:28px 22px 24px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    transition:all 0.35s cubic-bezier(.4,0,.2,1);
+}
+.type-card:hover{
+    background:rgba(99,102,241,0.06);
+    border-color:rgba(99,102,241,0.2);
+    transform:translateY(-4px);
+    box-shadow:0 12px 40px rgba(99,102,241,0.1);
+}
+.type-card .num{
+    position:absolute;top:12px;right:16px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;color:rgba(99,102,241,0.25);letter-spacing:1px;
+}
+.type-card .icon{
+    width:56px;height:56px;
+    background:linear-gradient(135deg,rgba(99,102,241,0.12),rgba(139,92,246,0.08));
+    border:1px solid rgba(99,102,241,0.1);
+    border-radius:16px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:28px;margin-bottom:16px;
+}
+.type-card:nth-child(2) .icon{background:linear-gradient(135deg,rgba(6,182,212,0.12),rgba(14,165,233,0.08));border-color:rgba(6,182,212,0.1)}
+.type-card:nth-child(3) .icon{background:linear-gradient(135deg,rgba(168,85,247,0.12),rgba(192,132,252,0.08));border-color:rgba(168,85,247,0.1)}
+.type-card h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px}
+.type-card .tag{
+    display:inline-block;
+    font-family:'JetBrains Mono',monospace;
+    font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+    padding:3px 10px;border-radius:4px;margin-bottom:10px;
+}
+.type-card:nth-child(1) .tag{color:#818cf8;background:rgba(99,102,241,0.1)}
+.type-card:nth-child(2) .tag{color:#22d3ee;background:rgba(6,182,212,0.1)}
+.type-card:nth-child(3) .tag{color:#c084fc;background:rgba(168,85,247,0.1)}
+.type-card p{font-size:13px;color:#94a3b8;line-height:1.5}
+
+/* Connector line between sections */
+.connector{
+    display:flex;align-items:center;justify-content:center;
+    padding:8px 0;
+}
+.connector .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:rgba(99,102,241,0.3);
+}
+.connector .line{
+    width:1px;height:20px;
+    background:linear-gradient(180deg,rgba(99,102,241,0.2),transparent);
+    margin:0 0 0 0;
+}
+
+/* Examples grid */
+.examples{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.example{
+    display:flex;align-items:center;gap:14px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.05);
+    border-radius:14px;padding:16px 14px;
+    transition:all 0.3s;
+}
+.example:hover{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.1);transform:translateY(-2px)}
+.example .e-icon{
+    width:42px;height:42px;
+    background:rgba(99,102,241,0.06);
+    border:1px solid rgba(99,102,241,0.08);
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;flex-shrink:0;
+}
+.example .e-text strong{display:block;font-size:13px;font-weight:600;color:#e2e8f0;margin-bottom:2px}
+.example .e-text span{font-size:11px;color:#64748b;line-height:1.3}
+
+/* Stat bar */
+.stat-bar{
+    display:grid;grid-template-columns:1fr 1fr 1fr;
+    gap:0;margin:32px 0 0;
+    background:rgba(99,102,241,0.04);
+    border:1px solid rgba(99,102,241,0.08);
+    border-radius:16px;overflow:hidden;
+}
+.stat-item{
+    padding:22px 20px;text-align:center;
+    border-right:1px solid rgba(99,102,241,0.06);
+}
+.stat-item:last-child{border-right:none}
+.stat-number{
+    font-family:'Syne',sans-serif;
+    font-size:32px;font-weight:800;
+    background:linear-gradient(135deg,#818cf8,#06b6d4);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+    color:#64748b;margin-top:4px;
+}
+
+/* ── CTA ── */
+.cta{
+    margin:0 55px 50px;
+    background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.08));
+    border:1px solid rgba(99,102,241,0.15);
+    border-radius:18px;
+    padding:30px 36px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:24px;
+    position:relative;z-index:5;
+    overflow:hidden;
+}
+.cta::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(99,102,241,0.05),transparent);
+    animation:ctaSweep 5s ease-in-out infinite;
+}
+@keyframes ctaSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.cta-left{position:relative}
+.cta-title{
+    font-family:'Syne',sans-serif;
+    font-size:22px;font-weight:800;color:#fff;
+    margin-bottom:6px;letter-spacing:1px;
+}
+.cta-sub{font-size:13px;color:#94a3b8}
+.cta-right{
+    position:relative;
+    display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+}
+.cta-code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:18px;font-weight:600;color:#a5b4fc;
+    background:rgba(99,102,241,0.12);
+    border:1px solid rgba(99,102,241,0.2);
+    border-radius:10px;padding:10px 20px;
+    letter-spacing:2px;
+}
+.cta-email{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:#64748b;letter-spacing:0.5px;
+}
+</style>
+</head>
+<body>
+<div class="infographic">
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="grid-tex"></div>
+    <div class="noise"></div>
+
+    <!-- HEADER -->
+    <div class="header z">
+        <div class="header-top">
+            <div class="brand">
+                <div class="brand-icon">🧠</div>
+                <div class="brand-text">Claude Dev Club</div>
+            </div>
+            <div class="badge">Infographic 01</div>
+        </div>
+        <h1>Have You Heard of Claude Dev Club?</h1>
+        <div class="subtitle">Let's start with the basics — <em>what is artificial intelligence</em>, and why should you care?</div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content z">
+
+        <!-- SECTION 1: Definition -->
+        <div class="section">
+            <div class="section-label"><span class="line"></span>Definition</div>
+            <div class="definition">
+                <p><strong>Artificial Intelligence</strong> is technology that can learn from data, understand language, recognize patterns, and make decisions — similar to how humans think, but powered by <strong>algorithms and massive datasets</strong> instead of neurons.</p>
+            </div>
+        </div>
+
+        <div class="connector"><div class="dot"></div></div>
+
+        <!-- SECTION 2: Types -->
+        <div class="section">
+            <div class="section-label"><span class="line"></span>Three Types of AI</div>
+            <div class="types-row">
+                <div class="type-card">
+                    <span class="num">01</span>
+                    <div class="icon">🎯</div>
+                    <div class="tag">Focused</div>
+                    <h3>Narrow AI</h3>
+                    <p>Does one specific task extremely well — spell check, GPS routing, recommendations.</p>
+                </div>
+                <div class="type-card">
+                    <span class="num">02</span>
+                    <div class="icon">✨</div>
+                    <div class="tag">Creative</div>
+                    <h3>Generative AI</h3>
+                    <p>Creates brand new content — text, images, music, and code. Claude, ChatGPT, DALL-E.</p>
+                </div>
+                <div class="type-card">
+                    <span class="num">03</span>
+                    <div class="icon">📊</div>
+                    <div class="tag">Adaptive</div>
+                    <h3>Machine Learning</h3>
+                    <p>Gets smarter over time by learning from data. Powers Spotify, Netflix, and fraud detection.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="connector"><div class="dot"></div></div>
+
+        <!-- SECTION 3: Examples -->
+        <div class="section">
+            <div class="section-label"><span class="line"></span>AI You Already Use Every Day</div>
+            <div class="examples">
+                <div class="example">
+                    <div class="e-icon">🔍</div>
+                    <div class="e-text"><strong>Google Search</strong><span>AI ranks billions of results</span></div>
+                </div>
+                <div class="example">
+                    <div class="e-icon">⌨️</div>
+                    <div class="e-text"><strong>Autocorrect</strong><span>Predicts your next word</span></div>
+                </div>
+                <div class="example">
+                    <div class="e-icon">📸</div>
+                    <div class="e-text"><strong>Instagram</strong><span>Curates your entire feed</span></div>
+                </div>
+                <div class="example">
+                    <div class="e-icon">🎵</div>
+                    <div class="e-text"><strong>Spotify</strong><span>Builds personal playlists</span></div>
+                </div>
+                <div class="example">
+                    <div class="e-icon">🗺️</div>
+                    <div class="e-text"><strong>Google Maps</strong><span>Finds the fastest route</span></div>
+                </div>
+                <div class="example">
+                    <div class="e-icon">🤳</div>
+                    <div class="e-text"><strong>Face ID</strong><span>Recognizes your face</span></div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stat-bar">
+                <div class="stat-item">
+                    <div class="stat-number">97%</div>
+                    <div class="stat-label">Of phones use AI</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8.4B+</div>
+                    <div class="stat-label">Google searches/day</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2025</div>
+                    <div class="stat-label">AI is everywhere</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta z">
+        <div class="cta-left">
+            <div class="cta-title">JOIN CLAUDE DEV CLUB</div>
+            <div class="cta-sub">Learn to build real projects with AI — no experience needed.</div>
+        </div>
+        <div class="cta-right">
+            <div class="cta-code">h2zwi46r</div>
+            <div class="cta-email">Google Classroom · zachary.h.grossman@gmail.com</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
